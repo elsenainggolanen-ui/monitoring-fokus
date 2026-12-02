@@ -1,39 +1,81 @@
-tml<!DOCTYPE html>
+html<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Monitoring Fokus</title>
+<title>Monitoring Fokus - Target Desember 2026</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f1f5f9;padding:16px}
-.header{background:#1e40af;color:white;padding:20px;border-radius:12px;text-align:center}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
-.card{background:white;padding:16px;border-radius:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.card b{font-size:26px;color:#1e40af}
-.card span{font-size:12px;color:#64748b;display:block}
-.box{background:white;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.item{margin-bottom:14px}
-.top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
-.bar{background:#e2e8f0;height:10px;border-radius:20px;overflow:hidden}
-.fill{height:100%;background:#22c55e}
-.fill.kuning{background:#eab308}.fill.merah{background:#ef4444}
+body{background:#f1f5f9;padding:12px}
+.header{background:#b91c1c;color:#fff;padding:18px;border-radius:12px;text-align:center}
+.header h1{font-size:20px}.header p{font-size:12px;opacity:.9;margin-top:4px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.card{background:#fff;padding:14px;border-radius:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card b{font-size:16px;color:#b91c1c;display:block}.card span{font-size:11px;color:#64748b}
+.box{background:#fff;padding:14px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:12px}
+input,select{width:100%;padding:10px;border:1px solid #e2e8f0;border-radius:8px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+th,td{padding:8px;text-align:left;border-bottom:1px solid #e2e8f0;white-space:nowrap}
+th{background:#fef2f2}
+.num{text-align:right}
 </style>
 </head>
 <body>
-<div class="header"><h1>📊 MONITORING FOKUS</h1><p>Monitoring Progres Kegiatan PPS / Fokus</p></div>
+<div class="header"><h1>🎯 MONITORING FOKUS</h1><p>TARGET PER STORE CABANG MEDAN<br>PERIODE DESEMBER 2026 • JHK 30 • JTD 801</p></div>
+
 <div class="cards">
-<div class="card"><b>12</b><span>Total Kelurahan</span></div>
-<div class="card"><b>8</b><span>Selesai</span></div>
-<div class="card"><b>3</b><span>Proses</span></div>
-<div class="card"><b>1</b><span>Belum Mulai</span></div>
+<div class="card"><b>801 Toko</b><span>Total Toko Medan</span></div>
+<div class="card"><b>Rp 312,5 M</b><span>Total New Budget</span></div>
+<div class="card"><b>Rp 314,2 M</b><span>Total BE</span></div>
+<div class="card"><b>18 Toko</b><span>Toko ELSE NAINGGOLAN</span></div>
 </div>
+
 <div class="box">
-<h3>Progres Per Kelurahan</h3><br>
-<div class="item"><div class="top"><span>Kelurahan Petisah Tengah</span><span>100%</span></div><div class="bar"><div class="fill" style="width:100%"></div></div></div>
-<div class="item"><div class="top"><span>Kelurahan Sei Sikambing D</span><span>85%</span></div><div class="bar"><div class="fill kuning" style="width:85%"></div></div></div>
-<div class="item"><div class="top"><span>Kelurahan Madras Hulu</span><span>60%</span></div><div class="bar"><div class="fill kuning" style="width:60%"></div></div></div>
-<div class="item"><div class="top"><span>Kelurahan Polonia</span><span>20%</span></div><div class="bar"><div class="fill merah" style="width:20%"></div></div></div>
+<h3>🔍 Cari Toko - AC ELSE NAINGGOLAN</h3>
+<input id="cari" placeholder="Ketik kode / nama toko... contoh: AYAHANDA" onkeyup="filter()">
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>KODE</th><th>NAMA TOKO</th><th class="num">NEW BUDGET</th><th class="num">BE</th><th class="num">SPD / HARI</th></tr></thead>
+<tbody id="tbody"></tbody>
+</table>
 </div>
+</div>
+
+<div class="box">
+<h3>📅 Target Per Hari (Medan)</h3>
+<p style="font-size:12px;color:#64748b">1 Des: Rp 10,93 M • 2 Des: Rp 10,55 M • 31 Des: Rp 12,59 M<br>Total BE Desember: Rp 314,28 M</p>
+</div>
+
+<script>
+const data=[
+["W117","SUNGGAL 2",292447671,294113517,9487532],
+["W212","BAMBU 2",243279840,244665615,7892439],
+["W076","AYAHANDA",627513405,631087859,20357672],
+["W095","BILAL",332599247,334493805,10790122],
+["W379","SEKIP",649994207,653696716,21086990],
+["W702","ISKANDAR MUDA MDN",300977875,302692311,9764268],
+["W140","S. PARMAN",575680509,578959711,18676119],
+["W504","JALAN SEKIP MEDAN",228403376,229704411,7409819],
+["W277","ASIA",246922401,248328925,8010610],
+["W399","SEI BATANGHARI",344516909,346479352,11176753],
+["W863","SUTOMO UJUNG",276774239,278350805,8979058],
+["W099","GAHARU",226501712,227791915,7348126],
+["W162","HOTEL CORDELA",138136662,138923518,4481403],
+["W068","STASIUN MEDAN",164870866,165810007,5348709],
+["W085","HOTEL SWISS BELLIN",247403180,248812442,8026207],
+["W844","PABRIK TENUN",234880997,236218930,7619965],
+["W916","ISKANDAR MUDA 2",394891344,397140731,12810991],
+["W910","GAJAH MADA",570188029,573435945,18497933],
+];
+function rupiah(n){return "Rp "+Math.round(n/1000000)+" Jt"}
+function render(list){
+ document.getElementById("tbody").innerHTML=list.map(d=>`<tr><td>${d[0]}</td><td>${d[1]}</td><td class="num">${rupiah(d[2])}</td><td class="num">${rupiah(d[3])}</td><td class="num">${rupiah(d[4])}</td></tr>`).join("");
+}
+function filter(){
+ const q=document.getElementById("cari").value.toLowerCase();
+ render(data.filter(d=>d.join(" ").toLowerCase().includes(q)));
+}
+render(data);
+</script>
 </body>
 </html>
