@@ -1,0 +1,39 @@
+tml<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monitoring Fokus</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f1f5f9;padding:16px}
+.header{background:#1e40af;color:white;padding:20px;border-radius:12px;text-align:center}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.card{background:white;padding:16px;border-radius:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card b{font-size:26px;color:#1e40af}
+.card span{font-size:12px;color:#64748b;display:block}
+.box{background:white;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.item{margin-bottom:14px}
+.top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.bar{background:#e2e8f0;height:10px;border-radius:20px;overflow:hidden}
+.fill{height:100%;background:#22c55e}
+.fill.kuning{background:#eab308}.fill.merah{background:#ef4444}
+</style>
+</head>
+<body>
+<div class="header"><h1>📊 MONITORING FOKUS</h1><p>Monitoring Progres Kegiatan PPS / Fokus</p></div>
+<div class="cards">
+<div class="card"><b>12</b><span>Total Kelurahan</span></div>
+<div class="card"><b>8</b><span>Selesai</span></div>
+<div class="card"><b>3</b><span>Proses</span></div>
+<div class="card"><b>1</b><span>Belum Mulai</span></div>
+</div>
+<div class="box">
+<h3>Progres Per Kelurahan</h3><br>
+<div class="item"><div class="top"><span>Kelurahan Petisah Tengah</span><span>100%</span></div><div class="bar"><div class="fill" style="width:100%"></div></div></div>
+<div class="item"><div class="top"><span>Kelurahan Sei Sikambing D</span><span>85%</span></div><div class="bar"><div class="fill kuning" style="width:85%"></div></div></div>
+<div class="item"><div class="top"><span>Kelurahan Madras Hulu</span><span>60%</span></div><div class="bar"><div class="fill kuning" style="width:60%"></div></div></div>
+<div class="item"><div class="top"><span>Kelurahan Polonia</span><span>20%</span></div><div class="bar"><div class="fill merah" style="width:20%"></div></div></div>
+</div>
+</body>
+</html>
