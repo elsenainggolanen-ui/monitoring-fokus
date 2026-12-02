@@ -1,72 +1,28 @@
 html<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monitoring PPS - Area ELSE</title>
-<style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#f1f5f9}
-.top{background:#dc2626;color:#fff;padding:16px}.top h1{margin:0;font-size:20px}.top p{font-size:12px;opacity:.9;margin:4px 0 0}
-.live{float:right;background:rgba(255,255,255,.25);padding:6px 10px;border-radius:20px;font-size:11px}
-.wrap{padding:12px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{background:#fff;border-radius:12px;padding:14px}.card span{font-size:11px;color:#64748b;font-weight:bold}.card b{font-size:24px;display:block}.card small{font-size:11px;color:#64748b}
-.bar{height:8px;background:#e2e8f0;border-radius:20px;margin-top:8px;overflow:hidden}.fill{height:100%;background:#dc2626}
-.tabs{display:flex;gap:8px;margin:14px 0;overflow-x:auto}.tab{padding:10px 14px;border-radius:20px;border:1px solid #ddd;background:#fff;white-space:nowrap;cursor:pointer}.tab.on{background:#111827;color:#fff}
-.box{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px}
-label{font-size:12px;color:#475569;display:block;margin-top:10px}input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin-top:4px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.btn{background:#dc2626;color:#fff;border:0;padding:12px;border-radius:8px;width:100%;margin-top:12px;font-weight:bold}
-table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}.num{text-align:right}
-</style>
-</head>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monitoring PPS - Area ELSE LIVE</title>
+<style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f1f5f9}.top{background:#dc2626;color:#fff;padding:16px}.top h1{margin:0;font-size:20px}.top p{font-size:12px;opacity:.9}.wrap{padding:12px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:#fff;border-radius:12px;padding:14px}.card span{font-size:11px;color:#64748b;font-weight:bold}.card b{font-size:24px;display:block}.card small{font-size:11px;color:#64748b}.bar{height:8px;background:#e2e8f0;border-radius:20px;margin-top:8px;overflow:hidden}.fill{height:100%;background:#dc2626}.tabs{display:flex;gap:8px;margin:14px 0}.tab{padding:10px 14px;border-radius:20px;border:1px solid #ddd;background:#fff}.tab.on{background:#111827;color:#fff}.box{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px}label{font-size:12px;color:#475569;display:block;margin-top:10px}input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin-top:4px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.btn{background:#dc2626;color:#fff;border:0;padding:12px;border-radius:8px;width:100%;margin-top:12px;font-weight:bold}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}.num{text-align:right}</style></head>
 <body>
-<div class="top"><span class="live">🟢 Live</span><h1>Monitoring PPS Area ELSE</h1><p>AC ELSE NAINGGOLAN • AM Andi Rusli • 18 Toko • Desember 2026<br>Input QTY per tanggal, per shift</p></div>
+<div class="top"><h1>Monitoring PPS Area ELSE 🟢 LIVE</h1><p>AC ELSE NAINGGOLAN • 18 Toko • Desember 2026 • <span id="status">Menghubungkan...</span></p></div>
 <div class="wrap">
 <div class="cards">
-<div class="card"><span>PPS TOTAL</span><b id="ppsP">0%</b><small id="ppsN">0 / 62.290</small><div class="bar"><div class="fill" id="ppsB" style="width:0%"></div></div><small id="ppsToko">0 dari 18 toko sudah input</small></div>
-<div class="card"><span>PSM</span><b id="psmP">0%</b><small id="psmN">0 / 41.597</small><div class="bar"><div class="fill" id="psmB" style="width:0%"></div></div><small>target 41.597 pcs</small></div>
-<div class="card"><span>PWP</span><b id="pwpP">0%</b><small id="pwpN">0 / 14.910</small><div class="bar"><div class="fill" id="pwpB" style="width:0%"></div></div><small>target 14.910 pcs</small></div>
-<div class="card"><span>SERBA GRATIS</span><b id="sgP">0%</b><small id="sgN">0 / 5.781</small><div class="bar"><div class="fill" id="sgB" style="width:0%"></div></div><small>target 5.781 paket</small></div>
+<div class="card"><span>PPS TOTAL</span><b id="ppsP">0%</b><small id="ppsN"></small><div class="bar"><div class="fill" id="ppsB" style="width:0%"></div></div><small id="ppsToko"></small></div>
+<div class="card"><span>PSM</span><b id="psmP">0%</b><small id="psmN"></small><div class="bar"><div class="fill" id="psmB" style="width:0%"></div></div></div>
+<div class="card"><span>PWP</span><b id="pwpP">0%</b><small id="pwpN"></small><div class="bar"><div class="fill" id="pwpB" style="width:0%"></div></div></div>
+<div class="card"><span>SERBA GRATIS</span><b id="sgP">0%</b><small id="sgN"></small><div class="bar"><div class="fill" id="sgB" style="width:0%"></div></div></div>
 </div>
-<p style="font-size:12px;color:#64748b">Patokan ritme hari ini: 6,5% dari target bulan. Data tersimpan otomatis di HP, tidak hilang walau browser ditutup.</p>
-
-<div class="tabs">
-<button class="tab on" onclick="show('input',this)">Input Toko</button>
-<button class="tab" onclick="show('rank',this)">Peringkat Toko</button>
-<button class="tab" onclick="show('rekap',this)">Rekap</button>
+<div class="tabs"><button class="tab on" onclick="show('input',this)">Input Toko</button><button class="tab" onclick="show('rank',this)">Peringkat Toko</button><button class="tab" onclick="show('rekap',this)">Rekap</button></div>
+<div id="input" class="box"><h3 style="margin:0">Input QTY per Shift - LIVE</h3><label>Tanggal</label><input type="date" id="tgl" value="2026-12-02"><label>Shift</label><select id="shift"><option>Shift 1</option><option>Shift 2</option><option>Shift 3</option></select><label>Toko (18 Toko ELSE)</label><select id="toko"></select><div class="grid3"><div><label>PSM</label><input type="number" id="psm" placeholder="0"></div><div><label>PWP</label><input type="number" id="pwp" placeholder="0"></div><div><label>Serba Gratis</label><input type="number" id="sg" placeholder="0"></div></div><button class="btn" onclick="simpan()">💾 SIMPAN KE DATABASE LIVE</button><p id="msg" style="font-size:12px;color:green"></p></div>
+<div id="rank" class="box" style="display:none"><h3>Peringkat 18 Toko ELSE</h3><table><thead><tr><th>TOKO</th><th class="num">PSM</th><th class="num">PWP</th><th class="num">SG</th><th class="num">TOTAL</th></tr></thead><tbody id="rankList"></tbody></table></div>
+<div id="rekap" class="box" style="display:none"><h3>Rekap LIVE</h3><div id="rekapList"></div></div>
 </div>
-
-<div id="input" class="box">
-<h3 style="margin:0">Input QTY per Shift</h3>
-<label>Tanggal</label><input type="date" id="tgl" value="2026-12-02">
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label>Shift</label><select id="shift"><option>Shift 1</option><option>Shift 2</option><option>Shift 3</option></select></div><div><label>AC</label><input value="ELSE NAINGGOLAN" disabled></div></div>
-<label>Toko (18 Toko ELSE)</label><select id="toko"></select>
-<div class="grid3"><div><label>PSM (pcs)</label><input type="number" id="psm" placeholder="0"></div><div><label>PWP (pcs)</label><input type="number" id="pwp" placeholder="0"></div><div><label>Serba Gratis</label><input type="number" id="sg" placeholder="0"></div></div>
-<button class="btn" onclick="simpan()">💾 SIMPAN INPUT</button>
-<p id="msg" style="font-size:12px;color:green"></p>
-</div>
-
-<div id="rank" class="box" style="display:none"><h3>Peringkat 18 Toko ELSE</h3><div style="overflow-x:auto"><table><thead><tr><th>TOKO</th><th class="num">PSM</th><th class="num">PWP</th><th class="num">SG</th><th class="num">TOTAL</th></tr></thead><tbody id="rankList"></tbody></table></div></div>
-<div id="rekap" class="box" style="display:none"><h3>Rekap Input Terakhir</h3><div id="rekapList"></div><button class="btn" style="background:#111827" onclick="hapusSemua()">Hapus Semua Data</button></div>
-</div>
-
 <script>
-const TOKO=[
-["W117","SUNGGAL 2"],["W212","BAMBU 2"],["W076","AYAHANDA"],["W095","BILAL"],["W379","SEKIP"],["W702","ISKANDAR MUDA MDN"],["W140","S. PARMAN"],["W504","JALAN SEKIP MEDAN"],["W277","ASIA"],["W399","SEI BATANGHARI"],["W863","SUTOMO UJUNG"],["W099","GAHARU"],["W162","HOTEL CORDELA"],["W068","STASIUN MEDAN"],["W085","HOTEL SWISS BELLIN"],["W844","PABRIK TENUN"],["W916","ISKANDAR MUDA 2"],["W910","GAJAH MADA"]
-];
-let data=JSON.parse(localStorage.getItem("pps_else")||"[]");
+const API="https://script.google.com/macros/s/AKfycbwA6lrobaR_7vSzQVKF94F1T_NggSiDwKt9l_yGwhgZdExnXdYntpPxok3erxE_XQaQ/exec";
+const TOKO=[["W117","SUNGGAL 2"],["W212","BAMBU 2"],["W076","AYAHANDA"],["W095","BILAL"],["W379","SEKIP"],["W702","ISKANDAR MUDA MDN"],["W140","S. PARMAN"],["W504","JALAN SEKIP MEDAN"],["W277","ASIA"],["W399","SEI BATANGHARI"],["W863","SUTOMO UJUNG"],["W099","GAHARU"],["W162","HOTEL CORDELA"],["W068","STASIUN MEDAN"],["W085","HOTEL SWISS BELLIN"],["W844","PABRIK TENUN"],["W916","ISKANDAR MUDA 2"],["W910","GAJAH MADA"]];
+let data=[];
 document.getElementById("toko").innerHTML=TOKO.map(t=>`<option value="${t[0]}">${t[0]} — ${t[1]}</option>`).join("");
-function simpan(){let d={tgl:document.getElementById("tgl").value,shift:document.getElementById("shift").value,toko:document.getElementById("toko").value,psm:+document.getElementById("psm").value||0,pwp:+document.getElementById("pwp").value||0,sg:+document.getElementById("sg").value||0};data.push(d);localStorage.setItem("pps_else",JSON.stringify(data));document.getElementById("msg").innerText="✅ Tersimpan: "+d.toko+" "+d.shift+" - PSM "+d.psm+" PWP "+d.pwp+" SG "+d.sg;document.getElementById("psm").value="";document.getElementById("pwp").value="";document.getElementById("sg").value="";render()}
-function render(){let psm=data.reduce((a,b)=>a+b.psm,0),pwp=data.reduce((a,b)=>a+b.pwp,0),sg=data.reduce((a,b)=>a+b.sg,0),tot=psm+pwp+sg;let set=(id,val,tgt)=>{document.getElementById(id+"P").innerText=(val/tgt*100).toFixed(2)+"%";document.getElementById(id+"N").innerText=val.toLocaleString("id-ID")+" / "+tgt.toLocaleString("id-ID");document.getElementById(id+"B").style.width=Math.min(val/tgt*100,100)+"%"};
-set("pps",tot,62290);set("psm",psm,41597);set("pwp",pwp,14910);set("sg",sg,5781);
-document.getElementById("ppsToko").innerText=new Set(data.map(d=>d.toko)).size+" dari 18 toko sudah input";
-let perToko={};TOKO.forEach(t=>perToko[t[0]]={nama:t[1],psm:0,pwp:0,sg:0});data.forEach(d=>{if(perToko[d.toko]){perToko[d.toko].psm+=d.psm;perToko[d.toko].pwp+=d.pwp;perToko[d.toko].sg+=d.sg}});
-let rank=Object.keys(perToko).map(k=>({kode:k,...perToko[k],tot:perToko[k].psm+perToko[k].pwp+perToko[k].sg})).sort((a,b)=>b.tot-a.tot);
-document.getElementById("rankList").innerHTML=rank.map((r,i)=>`<tr><td>${i+1}. ${r.kode} ${r.nama}</td><td class="num">${r.psm}</td><td class="num">${r.pwp}</td><td class="num">${r.sg}</td><td class="num"><b>${r.tot}</b></td></tr>`).join("");
-document.getElementById("rekapList").innerHTML=data.slice().reverse().slice(0,20).map(d=>`<p style="font-size:12px">${d.tgl} • ${d.toko} • ${d.shift} • PSM ${d.psm} PWP ${d.pwp} SG ${d.sg}</p>`).join("")||"Belum ada input";
-}
+async function load(){try{let r=await fetch(API);data=await r.json();document.getElementById("status").innerText="Live — "+data.length+" input masuk";render();}catch(e){document.getElementById("status").innerText="Gagal konek, cek link Script"}}}
+async function simpan(){let d={tgl:document.getElementById("tgl").value,shift:document.getElementById("shift").value,toko:document.getElementById("toko").value,psm:+document.getElementById("psm").value||0,pwp:+document.getElementById("pwp").value||0,sg:+document.getElementById("sg").value||0};document.getElementById("msg").innerText="Menyimpan...";await fetch(API,{method:"POST",mode:"no-cors",body:JSON.stringify(d)});document.getElementById("msg").innerText="✅ Tersimpan LIVE: "+d.toko+" "+d.shift;document.getElementById("psm").value="";document.getElementById("pwp").value="";document.getElementById("sg").value="";setTimeout(load,1000);}
+function render(){let psm=data.reduce((a,b)=>a+b.psm,0),pwp=data.reduce((a,b)=>a+b.pwp,0),sg=data.reduce((a,b)=>a+b.sg,0),tot=psm+pwp+sg;let set=(id,val,tgt)=>{document.getElementById(id+"P").innerText=(val/tgt*100).toFixed(2)+"%";document.getElementById(id+"N").innerText=val.toLocaleString("id-ID")+" / "+tgt.toLocaleString("id-ID");document.getElementById(id+"B").style.width=Math.min(val/tgt*100,100)+"%"};set("pps",tot,62290);set("psm",psm,41597);set("pwp",pwp,14910);set("sg",sg,5781);document.getElementById("ppsToko").innerText=new Set(data.map(d=>d.toko)).size+" dari 18 toko sudah input";let per={};TOKO.forEach(t=>per[t[0]]={nama:t[1],psm:0,pwp:0,sg:0});data.forEach(d=>{if(per[d.toko]){per[d.toko].psm+=d.psm;per[d.toko].pwp+=d.pwp;per[d.toko].sg+=d.sg}});let rank=Object.keys(per).map(k=>({kode:k,...per[k],tot:per[k].psm+per[k].pwp+per[k].sg})).sort((a,b)=>b.tot-a.tot);document.getElementById("rankList").innerHTML=rank.map((r,i)=>`<tr><td>${i+1}. ${r.kode} ${r.nama}</td><td class="num">${r.psm}</td><td class="num">${r.pwp}</td><td class="num">${r.sg}</td><td class="num"><b>${r.tot}</b></td></tr>`).join("");document.getElementById("rekapList").innerHTML=data.slice().reverse().slice(0,20).map(d=>`<p style="font-size:12px">${d.tgl} • ${d.toko} • ${d.shift} • PSM ${d.psm} PWP ${d.pwp} SG ${d.sg}</p>`).join("")||"Belum ada input";}
 function show(id,el){["input","rank","rekap"].forEach(x=>document.getElementById(x).style.display=x==id?"block":"none");document.querySelectorAll(".tab").forEach(t=>t.classList.remove("on"));el.classList.add("on")}
-function hapusSemua(){if(confirm("Hapus semua?")){data=[];localStorage.removeItem("pps_else");render()}}
-render();
-</script>
-</body>
-</html>
+load();setInterval(load,10000);
+</script></body></html>
